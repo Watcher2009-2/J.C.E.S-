@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>佳木斯文化交流社</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(93, 153, 255, 0.16), transparent 18%), radial-gradient(circle at 85% 15%, rgba(140, 211, 255, 0.12), transparent 20%), #07101f;
+      color: #d3e4ff;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02), transparent 28%), linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      position: relative;
+      background: rgba(8, 16, 35, 0.88);
+      color: #f5f9ff;
+      padding: 28px 22px;
+      text-align: center;
+      border-bottom: 1px solid rgba(102, 171, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .header-logo {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 0.18em;
+      line-height: 1.05;
+    }
+    .header-logo-subtitle {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #f5f9ff;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.45rem;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 10px 0 0;
+      color: #9ec1ff;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+    }
+    header .subtitle {
+      margin: 6px 0 0;
+      color: #7fb2ff;
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 22px 42px;
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      background: rgba(7, 16, 31, 0.88);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+      padding: 24px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(94, 159, 255, 0.14);
+      backdrop-filter: blur(14px);
+    }
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin: -10px 0 24px;
+    }
+    .nav-button {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(135, 190, 255, 0.18);
+      background: rgba(18, 34, 62, 0.72);
+      color: #d3e4ff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 10px 20px rgba(0, 0, 0, 0.14);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-button:hover {
+      background: rgba(33, 59, 103, 0.9);
+      transform: translateY(-1px);
+      border-color: rgba(112, 187, 255, 0.36);
+    }
+    .nav-button:active {
+      transform: translateY(0);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .nav-button.active {
+      background: linear-gradient(135deg, rgba(61, 127, 255, 0.96), rgba(23, 57, 104, 0.94));
+      color: #fff;
+      border-color: rgba(110, 175, 255, 0.6);
+      box-shadow: 0 14px 30px rgba(41, 91, 167, 0.35);
+    }
+    .container {
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .page-transition-leave {
+      opacity: 0.25;
+      transform: translateY(16px);
+    }
+    .page-transition-enter {
+      animation: pageFadeIn 0.35s ease forwards;
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .section-block {
+      display: block;
+    }
+    .section-block.hidden {
+      display: none;
+    }
+    .visitor-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .visitor-item {
+      padding: 14px 16px;
+      border: 1px solid rgba(105, 144, 224, 0.16);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: rgba(10, 18, 34, 0.82);
+      color: #dbe7ff;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #b9d6ff;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .announcement-item {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(108, 147, 205, 0.18);
+    }
+    .announcement-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .announcement-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #e9f3ff;
+    }
+    .announcement-item p {
+      margin: 0;
+      color: #a8b8d8;
+      line-height: 1.75;
+    }
+    .promo-banner-display {
+      min-height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(12, 22, 42, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .promo-banner-display img {
+      max-width: 100%;
+      max-height: 320px;
+      display: none;
+      object-fit: contain;
+    }
+    .promo-placeholder-text {
+      color: #9fbceb;
+      text-align: center;
+      font-size: 0.98rem;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .announcement-edit-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #5d8dff, #2b4fcf);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 26px rgba(41, 91, 167, 0.22);
+    }
+    .announcement-edit-btn:hover {
+      background: linear-gradient(135deg, #87b0ff, #3f5db4);
+    }
+    .section-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+    .section-row > .card {
+      min-height: 320px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #d3e8ff;
+    }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(112, 160, 223, 0.18);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      margin-bottom: 18px;
+      background: rgba(10, 18, 32, 0.78);
+      color: #eaf1ff;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
+      border-color: rgba(121, 179, 255, 0.35);
+      box-shadow: 0 0 0 4px rgba(78, 129, 219, 0.12);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3d73ff, #1677e9);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 15px 30px rgba(14, 47, 112, 0.22);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #5f8cff, #2a6ee6);
+      transform: translateY(-1px);
+    }
+    .login-panel {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .status {
+      color: #ff7a7a;
+      margin-bottom: 16px;
+      min-height: 24px;
+    }
+    .hidden {
+      display: none;
+    }
+    .post-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .post-item {
+      padding: 16px 18px;
+      border: 1px solid rgba(107, 145, 210, 0.14);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: rgba(13, 22, 42, 0.88);
+    }
+    .post-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #eef5ff;
+    }
+    .post-meta {
+      color: #9aaccf;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .clickable-link {
+      color: #90bfff;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .clickable-link:hover {
+      color: #c7e0ff;
+    }
+    .comment-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+    .comment-item {
+      padding: 14px 16px;
+      border: 1px solid rgba(95, 130, 183, 0.16);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: rgba(10, 20, 36, 0.85);
+    }
+    .comment-item p {
+      margin: 8px 0 0;
+      color: #d3e4ff;
+      line-height: 1.6;
+    }
+    .admin-user-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .admin-user-table th,
+    .admin-user-table td {
+      padding: 12px 14px;
+      border: 1px solid rgba(112, 154, 211, 0.16);
+      text-align: left;
+      color: #dbe7ff;
+    }
+    .admin-user-table th {
+      background: rgba(19, 35, 64, 0.8);
+      color: #9cc9ff;
+    }
+    .admin-user-table button {
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      background: #cf3b3b;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+    .admin-user-table button:hover {
+      background: #a62c2c;
+    }
+    .footer {
+      text-align: center;
+      color: #8caccf;
+      font-size: 0.95rem;
+      margin-top: 24px;
+      border-top: 1px solid rgba(108, 143, 185, 0.18);
+      padding-top: 18px;
+    }
+    .footer a {
+      color: #92b6ff;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #c7e3ff;
+    }
+    @media (max-width: 900px) {
+      .section-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo">J.C.E.S<br><span class="header-logo-subtitle">终端管理网站</span></div>
+    <h1>佳木斯文化交流社</h1>
+    <p>Jiamusi Cultural Exchange Society</p>
+    <p class="subtitle">J.C.E.S</p>
+    <div id="login-status-display" style="position: absolute; top: 20px; right: 20px; color: #fff; font-size: 1rem;">
+      <button id="login-btn" onclick="switchSection('login')" style="background: rgba(0,0,0,0.5); border: 1px solid #fff; color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer;">登录</button>
+    </div>
+  </header>
+  <div class="container">
+    <div class="nav-buttons">
+      <button class="nav-button active" data-section="home" onclick="switchSection('home')">首页（公告）</button>
+      <button class="nav-button" data-section="search" onclick="switchSection('search')">搜索</button>
+      <button class="nav-button" data-section="forum" onclick="switchSection('forum')">论坛</button>
+      <button class="nav-button" data-section="login" onclick="switchSection('login')">登录</button>
+      <button class="nav-button" data-section="register" onclick="switchSection('register')">登记</button>
+    </div>
+
+    <div id="section-home" class="section-block">
+      <div class="card promo-banner-card">
+        <h2>图片宣传栏</h2>
+        <div id="promo-banner" class="promo-banner-display">
+          <img id="promo-image" src="" alt="宣传图片" />
+          <div id="promo-placeholder" class="promo-placeholder-text">暂无宣传图片，管理员可上传展示。</div>
+        </div>
+      </div>
+      <div class="section-row">
+        <div class="card">
+          <h2>签到功能</h2>
+          <div id="signin-section">
+            <p>每日签到，连续签到可获得头衔奖励。</p>
+            <button id="signin-btn" onclick="handleSignIn()" style="display: none;">签到</button>
+            <div id="signin-status" class="status"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>签到排行榜</h2>
+          <div id="leaderboard"></div>
+          <div style="margin-top: 20px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+            <h3>奖励机制</h3>
+            <p>第一名：正社级</p>
+            <p>第二名：副社级</p>
+            <p>第三到十名：社员</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>最新公告</h2>
+        <div id="announcement-list" class="grid-3"></div>
+        <div id="announcement-edit-panel" class="hidden" style="margin-top:20px; border-top:1px solid #e8edf5; padding-top:20px;">
+          <h3 style="margin-top:0;">编辑公告</h3>
+          <label for="announcement-title">公告标题</label>
+          <input id="announcement-title" type="text" placeholder="请输入公告标题" />
+          <label for="announcement-content">公告内容</label>
+          <textarea id="announcement-content" placeholder="请输入公告内容"></textarea>
+          <button type="button" onclick="saveAnnouncementEdit()">保存公告</button>
+          <button type="button" onclick="cancelAnnouncementEdit()" style="margin-left:10px; background:#777;">取消</button>
+          <div id="announcement-status" class="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-search" class="section-block hidden">
+      <div class="card">
+        <h2>查询栏目</h2>
+        <p>请输入关键词查询社团活动、公告、成员和帖子内容。</p>
+        <label for="search-keyword">查询关键词</label>
+        <input id="search-keyword" type="text" placeholder="例如：活动、报名、培训" />
+        <button type="button" onclick="handleSearch()">开始查询</button>
+        <div id="search-results" class="status"></div>
+      </div>
+    </div>
+
+    <div id="section-forum" class="section-block hidden">
+      <div class="section-row">
+        <div class="card">
+          <h2>发帖栏目</h2>
+          <p>登录后可以发布新帖子，与社员交流活动意见与建议。</p>
+          <div id="post-form" class="hidden">
+            <label for="post-title">帖子标题</label>
+            <input id="post-title" type="text" placeholder="请输入帖子标题" />
+            <label for="post-content">帖子内容</label>
+            <textarea id="post-content" placeholder="请输入帖子内容"></textarea>
+            <button type="button" onclick="handlePost()">发布帖子</button>
+            <div id="post-status" class="status"></div>
+          </div>
+          <div id="post-login-hint">
+            <p>请先登录账号后发布帖子。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>社区交流</h2>
+          <ul id="post-list" class="post-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-login" class="section-block hidden">
+      <div class="card login-panel">
+        <h2>账号密码登录</h2>
+        <div id="login-status" class="status"></div>
+        <label for="username">用户名</label>
+        <input id="username" type="text" placeholder="请输入用户名" />
+        <label for="password">密码</label>
+        <input id="password" type="password" placeholder="请输入密码" />
+        <button type="button" onclick="handleLogin()">登录</button>
+        <button type="button" onclick="handleLogout()" style="margin-left: 10px; background: #777;">登出</button>
+        <p style="margin-top: 14px; color: #a9c6ff; font-size: 0.95rem; opacity: 0.85;">注册账号请联系管理员</p>
+      </div>
+      <div id="admin-terminal" class="card hidden" style="margin-top: 0;">
+        <h2>管理终端</h2>
+        <div id="admin-terminal-warning" class="status" style="color:#c00; font-weight:700; display:none;">无权访问</div>
+        <p>仅管理员可创建账号，所有登录账号都可在下方查看。</p>
+        <label for="new-account-username">新账号用户名</label>
+        <input id="new-account-username" type="text" placeholder="请输入新账号用户名" />
+        <label for="new-account-password">新账号密码</label>
+        <input id="new-account-password" type="password" placeholder="请输入新账号密码" />
+        <label for="new-account-role">账号类型</label>
+        <select id="new-account-role">
+          <option value="管理员">管理员</option>
+          <option value="成员">成员</option>
+          <option value="访客">访客</option>
+        </select>
+        <button type="button" onclick="createAccount()">创建账号</button>
+        <div id="admin-create-status" class="status"></div>
+        <h3>宣传图片管理</h3>
+        <label for="promo-image-file">上传宣传图片</label>
+        <input id="promo-image-file" type="file" accept="image/*" />
+        <p style="color:#a8b8d8; font-size:0.92rem; margin-top:-12px; margin-bottom:14px;">图片大小不能超过5M，管理员上传后将同步给所有在线用户。</p>
+        <button type="button" onclick="handleUploadPromoImage()">上传宣传图片</button>
+        <div id="promo-upload-status" class="status"></div>
+        <h3>当前账号列表</h3>
+        <table class="admin-user-table">
+          <thead>
+            <tr>
+              <th>用户名</th>
+              <th>账号类型</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="admin-user-list"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="section-register" class="section-block hidden">
+      <div class="card">
+        <h2>来访登记</h2>
+        <p>请输入来访者姓名并提交，系统将记录访客姓名和来访时间。</p>
+        <label for="visitor-name">来访者姓名</label>
+        <input id="visitor-name" type="text" placeholder="请输入姓名" />
+        <button type="button" onclick="handleRegister()">提交登记</button>
+        <div id="register-status" class="status"></div>
+        <div style="margin-top: 20px;">
+          <h3>登记记录</h3>
+          <ul id="visitor-records" class="visitor-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="post-detail-card" class="card hidden">
+      <h2>帖子详情</h2>
+      <div id="detail-title" style="font-size:1.1rem; font-weight:700; margin-bottom:10px;"></div>
+      <div id="detail-meta" class="post-meta"></div>
+      <p id="detail-content" style="margin: 16px 0;"></p>
+      <div id="detail-actions" style="margin-bottom: 12px;"></div>
+      <h3 style="margin-top: 0;">评论</h3>
+      <ul id="comment-list" class="comment-list"></ul>
+      <div id="comment-form" class="hidden">
+        <label for="comment-text">发表评论</label>
+        <textarea id="comment-text" placeholder="请输入评论内容"></textarea>
+        <button type="button" onclick="handleComment()">添加评论</button>
+        <div id="comment-status" class="status"></div>
+      </div>
+      <div id="comment-login-hint">
+        <p>请登录后发表评论。</p>
+      </div>
+      <button type="button" onclick="closePostDetail()" style="background: #777; margin-top: 10px;">关闭详情</button>
+    </div>
+
+    <div class="footer">
+      佳木斯文化交流社版权所有 &bull; 版本号 v2.0.0.100developerbeta &bull; <a href="https://www.jms.gov.cn" target="_blank" rel="noopener noreferrer">佳木斯市人民政府</a>
+    </div>
+  </div>
+  <script src="http://12273ep24yt28.vicp.fun:43455/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io("http://12273ep24yt28.vicp.fun:43455");
+    let announcements = [];
+    let posts = [];
+    let currentUser = null;
+    let currentPostId = null;
+    let currentAnnouncementId = null;
+    let visitorRecords = [];
+    let promoImage = null;
+    let leaderboard = [];
+
+    socket.on('connect', () => {
+      socket.emit('requestData');
+    });
+
+    socket.on('data', (data) => {
+      announcements = data.announcements || [];
+      posts = data.posts || [];
+      visitorRecords = data.visitorRecords || [];
+      promoImage = data.promoImage || null;
+      leaderboard = data.leaderboard || [];
+      renderPromoBanner();
+      renderAnnouncements();
+      renderPosts();
+      renderVisitorRecords();
+      renderLeaderboard();
+      updateLoginStatus();
+    });
+
+    socket.on('announcementsUpdated', (updatedAnnouncements) => {
+      announcements = updatedAnnouncements;
+      renderAnnouncements();
+    });
+
+    socket.on('visitorsUpdated', (updatedVisitors) => {
+      visitorRecords = updatedVisitors || [];
+      renderVisitorRecords();
+    });
+
+    socket.on('postsUpdated', (updatedPosts) => {
+      posts = updatedPosts;
+      renderPosts();
+      if (currentPostId) {
+        const post = posts.find((item) => item.id === currentPostId);
+        if (post) {
+          showPostDetail(currentPostId);
+        } else {
+          closePostDetail();
+        }
+      }
+    });
+
+    socket.on('promoImageUpdated', (updatedPromo) => {
+      promoImage = updatedPromo;
+      renderPromoBanner();
+    });
+
+    socket.on('userListUpdated', (updatedUsers) => {
+      if (currentUser) {
+        adminUsers = updatedUsers || [];
+        renderAdminUsers();
+      }
+    });
+
+    socket.on('leaderboardUpdated', (updatedLeaderboard) => {
+      leaderboard = updatedLeaderboard || [];
+      renderLeaderboard();
+      updateLoginStatus();
+    });
+
+    function renderAnnouncements() {
+      const container = document.getElementById('announcement-list');
+      container.innerHTML = announcements.map((announcement) => {
+        const editButton = currentUser && currentUser.role === '管理员'
+          ? `<button class="announcement-edit-btn" onclick="showAnnouncementEdit(${announcement.id})">编辑</button>`
+          : '';
+        return `
+          <div class="announcement-item">
+            <h3>${escapeHtml(announcement.title)}</h3>
+            <p>${escapeHtml(announcement.content)}</p>
+            ${editButton}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPromoBanner() {
+      const promoImageEl = document.getElementById('promo-image');
+      const promoPlaceholder = document.getElementById('promo-placeholder');
+      if (promoImage && promoImage.imageData) {
+        promoImageEl.src = promoImage.imageData;
+        promoImageEl.style.display = 'block';
+        promoPlaceholder.style.display = 'none';
+      } else {
+        promoImageEl.style.display = 'none';
+        promoPlaceholder.style.display = 'block';
+        promoPlaceholder.textContent = '暂无宣传图片，管理员可上传展示。';
+      }
+    }
+
+    function showAnnouncementEdit(id) {
+      const announcement = announcements.find((a) => a.id === id);
+      if (!announcement) return;
+      currentAnnouncementId = id;
+      document.getElementById('announcement-title').value = announcement.title;
+      document.getElementById('announcement-content').value = announcement.content;
+      document.getElementById('announcement-status').textContent = '';
+      document.getElementById('announcement-edit-panel').classList.remove('hidden');
+      window.scrollTo({ top: document.getElementById('announcement-edit-panel').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function saveAnnouncementEdit() {
+      if (!currentUser || currentUser.role !== '管理员') return;
+      const title = document.getElementById('announcement-title').value.trim();
+      const content = document.getElementById('announcement-content').value.trim();
+      const status = document.getElementById('announcement-status');
+      if (!title || !content) {
+        status.textContent = '公告标题和内容不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('editAnnouncement', { id: currentAnnouncementId, title, content }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '保存失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        status.textContent = '公告已更新。';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function cancelAnnouncementEdit() {
+      currentAnnouncementId = null;
+      document.getElementById('announcement-edit-panel').classList.add('hidden');
+      document.getElementById('announcement-status').textContent = '';
+    }
+
+    function renderPosts() {
+      const list = document.getElementById('post-list');
+      list.innerHTML = '';
+      posts.slice().reverse().forEach((post) => {
+        const canDelete = currentUser && (currentUser.role === '管理员' || currentUser.username === post.author);
+        const deleteButton = canDelete ? `<button type="button" class="announcement-edit-btn" style="background:#cf3b3b; margin-top:10px;" onclick="deletePost(${post.id})">删除帖子</button>` : '';
+        const user = adminUsers.find(u => u.username === post.author);
+        const title = user && user.title ? ` [${user.title}]` : '';
+        const li = document.createElement('li');
+        li.className = 'post-item';
+        li.innerHTML = `
+          <h3><span class="clickable-link" onclick="showPostDetail(${post.id})">${escapeHtml(post.title)}</span></h3>
+          <div class="post-meta">发布人：${escapeHtml(post.author)} <span style="color:#0f4c81;">[${escapeHtml(post.role)}${title}]</span> | 时间：${escapeHtml(post.time)}</div>
+          <p>${escapeHtml(post.content)}</p>
+          ${deleteButton}
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, function (m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m];
+      });
+    }
+
+    function setLoginState(loggedIn) {
+      const postForm = document.getElementById('post-form');
+      const postHint = document.getElementById('post-login-hint');
+      const status = document.getElementById('login-status');
+      if (loggedIn) {
+        postForm.classList.remove('hidden');
+        postHint.classList.add('hidden');
+        status.textContent = `已登录：${currentUser.username}（${currentUser.role}）`;
+        status.style.color = '#1d7a1d';
+      } else {
+        postForm.classList.add('hidden');
+        postHint.classList.remove('hidden');
+        status.textContent = '未登录，请输入账号密码登录。';
+        status.style.color = '#c00';
+      }
+      renderAnnouncements();
+      renderPosts();
+      updateCommentForm();
+      updateAdminTerminal();
+      updateSignInButton();
+    }
+
+    function updateSignInButton() {
+      const btn = document.getElementById('signin-btn');
+      const status = document.getElementById('signin-status');
+      if (!btn || !status) return;
+      if (currentUser) {
+        btn.style.display = 'block';
+        status.textContent = '';
+      } else {
+        btn.style.display = 'none';
+        status.textContent = '请先登录后签到。';
+        status.style.color = '#c00';
+      }
+    }
+
+    function handleSignIn() {
+      const status = document.getElementById('signin-status');
+      socket.emit('signIn', null, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '签到失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        status.textContent = '签到成功！';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function updateLoginStatus() {
+      const display = document.getElementById('login-status-display');
+      const loginBtn = document.getElementById('login-btn');
+      if (currentUser) {
+        const title = currentUser.title ? ` [${currentUser.title}]` : '';
+        display.innerHTML = `<span style="color: gold;">${escapeHtml(currentUser.username)}（${escapeHtml(currentUser.role)}）${title}</span> <button onclick="handleLogout()" style="background: rgba(0,0,0,0.5); border: 1px solid #fff; color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-left: 10px;">登出</button>`;
+      } else {
+        display.innerHTML = '<button id="login-btn" onclick="switchSection(\'login\')" style="background: rgba(0,0,0,0.5); border: 1px solid #fff; color: #fff; padding: 5px 10px; border-radius: 5px; cursor: pointer;">登录</button>';
+      }
+    }
+
+    function updateAdminTerminal() {
+      const panel = document.getElementById('admin-terminal');
+      const warning = document.getElementById('admin-terminal-warning');
+      if (!currentUser) {
+        panel.classList.add('hidden');
+        warning.style.display = 'none';
+        return;
+      }
+      panel.classList.remove('hidden');
+      if (currentUser.role === '管理员') {
+        warning.style.display = 'none';
+      } else {
+        warning.style.display = 'block';
+        warning.textContent = '无权访问';
+      }
+      fetchAdminUsers();
+    }
+
+    function updateCommentForm() {
+      const form = document.getElementById('comment-form');
+      const hint = document.getElementById('comment-login-hint');
+      if (!currentPostId) {
+        return;
+      }
+      if (currentUser) {
+        form.classList.remove('hidden');
+        hint.classList.add('hidden');
+      } else {
+        form.classList.add('hidden');
+        hint.classList.remove('hidden');
+      }
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const status = document.getElementById('login-status');
+
+      if (!username || !password) {
+        status.textContent = '用户名和密码不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('login', { username, password }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '账号或密码错误，请重试。';
+          status.style.color = '#c00';
+          return;
+        }
+        currentUser = response.user;
+        localStorage.setItem('jmspublic_user', JSON.stringify(currentUser));
+        setLoginState(true);
+      });
+    }
+
+    let adminUsers = [];
+
+    function createAccount() {
+      if (!currentUser || currentUser.role !== '管理员') return;
+      const username = document.getElementById('new-account-username').value.trim();
+      const password = document.getElementById('new-account-password').value.trim();
+      const role = document.getElementById('new-account-role').value;
+      const status = document.getElementById('admin-create-status');
+      if (!username || !password || !role) {
+        status.textContent = '用户名、密码和账号类型不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('createUser', { username, password, role }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '账号创建失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        status.textContent = '账号创建成功。';
+        status.style.color = '#1d7a1d';
+        document.getElementById('new-account-username').value = '';
+        document.getElementById('new-account-password').value = '';
+        document.getElementById('new-account-role').value = '成员';
+      });
+    }
+
+    function handleUploadPromoImage() {
+      const fileInput = document.getElementById('promo-image-file');
+      const status = document.getElementById('promo-upload-status');
+      if (!currentUser || currentUser.role !== '管理员') {
+        status.textContent = '只有管理员可以上传宣传图片。';
+        status.style.color = '#c00';
+        return;
+      }
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        status.textContent = '请选择要上传的图片。';
+        status.style.color = '#c00';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        status.textContent = '图片大小不能超过5M。';
+        status.style.color = '#c00';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const imageData = reader.result;
+        socket.emit('uploadPromoImage', { imageData, imageName: file.name, imageSize: file.size }, (response) => {
+          if (!response.success) {
+            status.textContent = response.error || '上传失败，请重试。';
+            status.style.color = '#c00';
+            return;
+          }
+          status.textContent = '宣传图片已上传。';
+          status.style.color = '#1d7a1d';
+          fileInput.value = '';
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function fetchAdminUsers() {
+      if (!currentUser) return;
+      socket.emit('getUsers', null, (response) => {
+        if (response.success) {
+          adminUsers = response.users || [];
+          renderAdminUsers();
+        }
+      });
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById('admin-user-list');
+      const canManage = currentUser && currentUser.role === '管理员';
+      tbody.innerHTML = adminUsers.map((user) => {
+        const isSelf = user.username === currentUser.username;
+        const disabled = !canManage || isSelf ? 'disabled' : '';
+        const buttonText = isSelf ? '当前账号' : (canManage ? '删除' : '无权操作');
+        return `
+          <tr>
+            <td>${escapeHtml(user.username)}</td>
+            <td>${escapeHtml(user.role)}</td>
+            <td><button type="button" ${disabled} onclick="deleteAdminUser('${escapeHtml(user.username)}')">${buttonText}</button></td>
+          </tr>
+        `;
+      }).join('');
+      if (!adminUsers.length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#555;">暂无账号信息</td></tr>';
+      }
+    }
+
+    function deleteAdminUser(username) {
+      if (!currentUser || currentUser.role !== '管理员') return;
+      if (!username) return;
+      socket.emit('deleteUser', { username }, (response) => {
+        const status = document.getElementById('admin-create-status');
+        if (!response.success) {
+          status.textContent = response.error || '删除失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        status.textContent = '账号已删除。';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('visitor-name').value.trim();
+      const status = document.getElementById('register-status');
+      if (!name) {
+        status.textContent = '姓名不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('newVisitor', { name }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '登记失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        document.getElementById('visitor-name').value = '';
+        status.textContent = '登记成功。';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function renderVisitorRecords() {
+      const list = document.getElementById('visitor-records');
+      if (!list) return;
+      if (!visitorRecords.length) {
+        list.innerHTML = '<li class="visitor-item">暂无登记记录。</li>';
+        return;
+      }
+      list.innerHTML = visitorRecords.map((record) => `
+        <li class="visitor-item">${escapeHtml(record.name)} — ${escapeHtml(record.time)}</li>
+      `).join('');
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboard');
+      if (!container) return;
+      if (!leaderboard.length) {
+        container.innerHTML = '<p>暂无签到记录。</p>';
+        return;
+      }
+      container.innerHTML = leaderboard.map((item, index) => {
+        let color = '';
+        if (index === 0) color = 'color: gold;';
+        else if (index === 1) color = 'color: silver;';
+        else if (index === 2) color = 'color: #cd7f32;';
+        return `<p style="${color}">${index + 1}. ${escapeHtml(item.username)} - ${item.days} 天</p>`;
+      }).join('');
+    }
+
+    function deletePost(postId) {
+      if (!currentUser) return;
+      socket.emit('deletePost', { postId }, (response) => {
+        const status = document.getElementById('post-status');
+        if (!response.success) {
+          if (status) {
+            status.textContent = response.error || '删除失败。';
+            status.style.color = '#c00';
+          }
+          return;
+        }
+        if (status) {
+          status.textContent = '帖子已删除。';
+          status.style.color = '#1d7a1d';
+        }
+        posts = posts.filter((post) => post.id !== postId);
+        renderPosts();
+        if (currentPostId === postId) {
+          closePostDetail();
+        }
+      });
+    }
+
+    function renderPostActions(post) {
+      const detailActions = document.getElementById('detail-actions');
+      const canDelete = currentUser && (currentUser.role === '管理员' || currentUser.username === post.author);
+      detailActions.innerHTML = canDelete ? `<button type="button" class="announcement-edit-btn" style="background:#cf3b3b;" onclick="deletePost(${post.id})">删除帖子</button>` : '';
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem('jmspublic_user');
+      setLoginState(false);
+    }
+
+    function switchSection(section) {
+      const containerEl = document.querySelector('.container');
+      if (containerEl) {
+        containerEl.classList.add('page-transition-leave');
+      }
+      setTimeout(() => {
+        const sections = ['home', 'search', 'forum', 'login', 'register'];
+        sections.forEach((name) => {
+          const el = document.getElementById(`section-${name}`);
+          if (el) {
+            el.classList.toggle('hidden', name !== section);
+          }
+        });
+        document.querySelectorAll('.nav-button').forEach((button) => {
+          button.classList.toggle('active', button.dataset.section === section);
+        });
+        if (section !== 'forum') {
+          document.getElementById('post-detail-card').classList.add('hidden');
+        }
+        if (containerEl) {
+          containerEl.classList.remove('page-transition-leave');
+          containerEl.classList.add('page-transition-enter');
+          setTimeout(() => {
+            containerEl.classList.remove('page-transition-enter');
+          }, 360);
+        }
+      }, 80);
+    }
+
+    function handleSearch() {
+      const keyword = document.getElementById('search-keyword').value.trim().toLowerCase();
+      const result = document.getElementById('search-results');
+      if (!keyword) {
+        result.textContent = '请输入查询关键词。';
+        result.style.color = '#c00';
+        return;
+      }
+      const matched = posts.filter((post) =>
+        post.title.toLowerCase().includes(keyword) || post.content.toLowerCase().includes(keyword)
+      );
+      if (matched.length === 0) {
+        result.textContent = `未找到与 "${keyword}" 相关的帖子。`;
+        result.style.color = '#555';
+      } else {
+        result.style.color = '#1d7a1d';
+        result.innerHTML = `找到 ${matched.length} 条相关帖子：<br>${matched.map((item) => `<span class="clickable-link" onclick="showPostDetail(${item.id})">${escapeHtml(item.title)}</span> - ${escapeHtml(item.author)}`).join('<br>')}`;
+      }
+    }
+
+    function handlePost() {
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const status = document.getElementById('post-status');
+      if (!currentUser) {
+        status.textContent = '请先登录再发布帖子。';
+        status.style.color = '#c00';
+        return;
+      }
+      if (!title || !content) {
+        status.textContent = '帖子标题和内容不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('newPost', { title, content }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '发布失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-content').value = '';
+        status.textContent = '帖子发布成功！';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function showPostDetail(postId) {
+      const post = posts.find((item) => item.id === postId);
+      if (!post) return;
+      currentPostId = postId;
+      const user = adminUsers.find(u => u.username === post.author);
+      const title = user && user.title ? ` [${user.title}]` : '';
+      document.getElementById('detail-title').textContent = post.title;
+      document.getElementById('detail-meta').textContent = `发布人：${post.author} [${post.role}${title}] | 时间：${post.time}`;
+      document.getElementById('detail-content').textContent = post.content;
+      renderPostActions(post);
+      renderComments(post);
+      document.getElementById('post-detail-card').classList.remove('hidden');
+      updateCommentForm();
+      document.getElementById('comment-status').textContent = '';
+      window.scrollTo({ top: document.getElementById('post-detail-card').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function renderComments(post) {
+      const list = document.getElementById('comment-list');
+      list.innerHTML = '';
+      if (!post.comments || post.comments.length === 0) {
+        list.innerHTML = '<li class="comment-item">暂无评论，快来发表第一条评论。</li>';
+        return;
+      }
+      post.comments.forEach((comment) => {
+        const user = adminUsers.find(u => u.username === comment.author);
+        const title = user && user.title ? ` [${user.title}]` : '';
+        const li = document.createElement('li');
+        li.className = 'comment-item';
+        li.innerHTML = `
+          <div class="post-meta">${escapeHtml(comment.author)} [${escapeHtml(comment.role)}${title}] | ${escapeHtml(comment.time)}</div>
+          <p>${escapeHtml(comment.text)}</p>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function handleComment() {
+      const text = document.getElementById('comment-text').value.trim();
+      const status = document.getElementById('comment-status');
+      if (!currentUser) {
+        status.textContent = '请先登录后发表评论。';
+        status.style.color = '#c00';
+        return;
+      }
+      if (!currentPostId) {
+        status.textContent = '请选择要评论的帖子。';
+        status.style.color = '#c00';
+        return;
+      }
+      if (!text) {
+        status.textContent = '评论内容不能为空。';
+        status.style.color = '#c00';
+        return;
+      }
+      socket.emit('newComment', { postId: currentPostId, text }, (response) => {
+        if (!response.success) {
+          status.textContent = response.error || '评论失败。';
+          status.style.color = '#c00';
+          return;
+        }
+        document.getElementById('comment-text').value = '';
+        status.textContent = '评论已提交。';
+        status.style.color = '#1d7a1d';
+      });
+    }
+
+    function closePostDetail() {
+      currentPostId = null;
+      document.getElementById('post-detail-card').classList.add('hidden');
+      updateCommentForm();
+    }
+
+    window.addEventListener('load', () => {
+      renderVisitorRecords();
+      switchSection('home');
+      const savedUser = localStorage.getItem('jmspublic_user');
+      if (savedUser) {
+        try {
+          const saved = JSON.parse(savedUser);
+          if (saved.username && saved.role) {
+            socket.emit('restoreUser', saved, (response) => {
+              if (response.success) {
+                currentUser = response.user;
+                setLoginState(true);
+              } else {
+                currentUser = null;
+                localStorage.removeItem('jmspublic_user');
+                setLoginState(false);
+              }
+            });
+          }
+        } catch (e) {
+          currentUser = null;
+          localStorage.removeItem('jmspublic_user');
+          setLoginState(false);
+        }
+      } else {
+        currentUser = null;
+        setLoginState(false);
+      }
+    });
+  </script>
+</body>
+</html>
